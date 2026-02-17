@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Outreach Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <h1>Email Outreach Dashboard</h1>
+        <p>Upload leads, personalize templates, schedule randomized sends, and run follow-up sequences.</p>
+      </div>
+      <div class="status-pill" id="mode-pill">Loading...</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1) Upload Leads</h2>
+        <form id="upload-form">
+          <input type="file" id="lead-file" accept=".csv" required />
+          <button type="submit">Upload CSV</button>
+        </form>
+        <p class="hint">Required CSV column: <code>email</code>. Optional: <code>first_name</code>, <code>last_name</code>, <code>company</code>, and custom columns.</p>
+      </section>
+
+      <section class="card">
+        <h2>2) Template Builder</h2>
+        <form id="template-form">
+          <input type="hidden" id="template-id" />
+          <label>
+            Template Name
+            <input id="template-name" required />
+          </label>
+          <label>
+            Subject
+            <input id="template-subject" required placeholder="Hi {{first_name}}, quick question" />
+          </label>
+          <label>
+            HTML Body
+            <textarea id="template-html" required rows="8" placeholder="<p>Hi {{first_name}}, ...</p>"></textarea>
+          </label>
+          <div class="actions">
+            <button type="submit">Save Template</button>
+            <button type="button" id="template-reset" class="muted">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card full">
+        <h2>3) Campaign + Follow-ups</h2>
+        <form id="campaign-form">
+          <label>
+            Campaign Name
+            <input id="campaign-name" required />
+          </label>
+
+          <label>
+            Base Template
+            <select id="campaign-template" required></select>
+          </label>
+
+          <div class="row">
+            <label>
+              Random Min (seconds)
+              <input id="random-min" type="number" min="0" value="20" required />
+            </label>
+            <label>
+              Random Max (seconds)
+              <input id="random-max" type="number" min="0" value="120" required />
+            </label>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <h3>Follow-up Steps</h3>
+              <button type="button" id="add-followup" class="muted">Add Step</button>
+            </div>
+            <div id="followup-list"></div>
+          </div>
+
+          <button type="submit">Create Campaign</button>
+        </form>
+      </section>
+
+      <section class="card full">
+        <h2>Templates</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="templates-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card full">
+        <h2>Leads</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="leads-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card full">
+        <h2>Campaigns</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Template</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="campaigns-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card full">
+        <h2>Email Events</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Campaign</th>
+                <th>Lead</th>
+                <th>Step</th>
+                <th>Result</th>
+                <th>Subject</th>
+              </tr>
+            </thead>
+            <tbody id="events-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/config.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
